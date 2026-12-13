@@ -427,7 +427,7 @@ function startSam() {
     const r = rec; rec = null; mic.textContent = '🎤'; mic.classList.remove('rec'); mic.setAttribute('aria-label', 'Prata in ett svar'); lock(true); typing(true);
     const e = epoch;
     try {
-      const res = await r.ask({ messages: samTurns(history, false), voice: 'alma', speed: 1, speak: true });
+      const res = await r.ask({ messages: samTurns(history, false), voice: 'omni', speed: 1, speak: true });
       if (e !== epoch) return; typing(false);
       const heard = (res?.heard || '').trim();
       if (!heard) { lock(false); note.textContent = 'Jag hörde inget – prova igen eller skriv.'; return; }
